@@ -20,7 +20,7 @@ a{color:#d8b35c}.w{max-width:820px;margin:0 auto;padding:24px 18px 48px}h1,h2{fo
 const head = (title, desc, url) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="${esc(NAME)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}img/og-image.png"><meta property="og:locale" content="ko_KR">
-<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet"><style>${CSS}</style></head><body><div class="w">`;
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet"><!-- Google Analytics (GA4) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-3HVF644QE7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3HVF644QE7');</script><style>${CSS}</style></head><body><div class="w">`;
 const foot = `<footer>${esc(NAME)}의 풀이는 재미로 즐기는 놀이예요. 중요한 결정은 카드보다 당신의 마음과 주변 사람들의 조언을 믿어 주세요.</footer></div></body></html>`;
 fs.mkdirSync(new URL('cards/', root), { recursive: true });
 cards.forEach((c, i) => {

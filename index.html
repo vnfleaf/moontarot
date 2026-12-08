@@ -8,6 +8,13 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="리프타로"><meta property="og:title" content="리프타로 - 직접 골라 뒤집는 무료 타로"><meta property="og:description" content="오늘의 타로, 연애·재회·연락운, 월별 운세, 재물·직장·학업운까지. 카드를 직접 골라 뒤집어 보세요."><meta property="og:url" content="https://vnfleaf.github.io/moontarot/"><meta property="og:image" content="https://vnfleaf.github.io/moontarot/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3HVF644QE7"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-3HVF644QE7',{send_page_view:false});
+</script>
 <style>
 /* VOICE: 조용하고 다정한 밤의 타로 상담사
    IDEA: 촛불 켠 타로샵 테이블 위에 펼쳐진 금박 카드
@@ -409,6 +416,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let 
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(v==='read'?(h.startsWith('r-')?'mine':'home'):v==='card'?'cards':v)));
   document.title=v==='home'?(SITE.name||'리프타로')+' - 무료 타로 · 오늘의 타로 · 연애 타로 · 월별 운세':(SITE.name||'리프타로');
   if(v==='home')homeRender();if(v==='read'){if(h.startsWith('r-')){const rec=hist.find(x=>String(x.seed)===h.slice(2));if(!rec||!SP[rec.sp]){location.hash='mine';return}R={s:SP[rec.sp],q:rec.q||'',picks:rec.picks,seed:rec.seed,view:true};readResult()}else{document.title=SP[h].title+' | '+(SITE.name||'리프타로');readStart(h)}}if(v==='cards')cardsRender();if(v==='card')cardRender(h.slice(2));if(v==='mine')mineRender();
+  if(window.gtag)gtag('event','page_view',{page_title:document.title,page_location:location.href,page_path:location.pathname+(location.hash||'')});
   window.scrollTo(0,0)}
 Promise.all([fetch('site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/cards.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/spreads.json',{cache:'no-cache'}).then(r=>r.json())]).then(([site,cards,spreads])=>{
   SITE=site||{};CARDS=cards;const now=new Date(),M=now.getMonth()+1,Y=targetYear(),T=v=>typeof v==='string'?v.replaceAll('{M}',M).replaceAll('{Y}',Y):Array.isArray(v)?v.map(T):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,T(x)])):v;
