@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>달빛 타로</title>
+<title>달빛 타로 - 무료 타로 · 오늘의 타로 · 연애 타로 · 월별 운세</title>
 <meta name="claude:search" content="무료 타로 사이트. 오늘의 타로 한 장, 과거·현재·미래, 연애, 재물, 고민 해결, 예/아니오 타로를 직접 카드를 골라 뒤집어 보며 풀이를 받는다. 메이저·마이너 아르카나 78장 카드 사전과 내 타로 기록이 있는 밤하늘과 금빛 카드의 신비로운 타로샵.">
 <meta name="description" content="무료 타로 사이트 달빛 타로. 오늘의 타로, 연애 타로, 재물 타로, 과거·현재·미래 타로를 직접 카드를 뽑아 보세요. 78장 타로 카드 의미 사전도 있어요.">
 <meta name="theme-color" content="#1a1220">
+<link rel="canonical" href="https://vnfleaf.github.io/moontarot/"><link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="달빛 타로"><meta property="og:title" content="달빛 타로 - 직접 골라 뒤집는 무료 타로"><meta property="og:description" content="오늘의 타로, 연애·재회·연락운, 월별 운세, 재물·직장·학업운까지. 카드를 직접 골라 뒤집어 보세요."><meta property="og:url" content="https://vnfleaf.github.io/moontarot/"><meta property="og:image" content="https://vnfleaf.github.io/moontarot/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -168,7 +170,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 40px;colo
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#1a1220;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9;animation:up .3s}
 </style>
 <section id="mine" class="view"><div class="mine" id="mst"></div></section>
-<footer><div class="wrap">달빛 타로의 풀이는 재미로 즐기는 놀이예요. 중요한 결정은 카드보다 당신의 마음과 주변 사람들의 조언을 믿어 주세요. <span id="sister"></span></div></footer>
+<footer><div class="wrap">달빛 타로의 풀이는 재미로 즐기는 놀이예요. 중요한 결정은 카드보다 당신의 마음과 주변 사람들의 조언을 믿어 주세요. <a href="cards/">타로 카드 78장 의미</a> <span id="sister"></span></div></footer>
 
 <script>
 {
@@ -402,7 +404,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let 
   if(SP[h]||h.startsWith('r-'))v='read';else if(h==='cards')v='cards';else if(h.startsWith('c-'))v='card';else if(h==='mine')v='mine';
   for(const x of VIEWS)$(x).style.display=x===v?'':'none';
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(v==='read'?(h.startsWith('r-')?'mine':'home'):v==='card'?'cards':v)));
-  document.title=SITE.name||'달빛 타로';
+  document.title=v==='home'?(SITE.name||'달빛 타로')+' - 무료 타로 · 오늘의 타로 · 연애 타로 · 월별 운세':(SITE.name||'달빛 타로');
   if(v==='home')homeRender();if(v==='read'){if(h.startsWith('r-')){const rec=hist.find(x=>String(x.seed)===h.slice(2));if(!rec||!SP[rec.sp]){location.hash='mine';return}R={s:SP[rec.sp],q:rec.q||'',picks:rec.picks,seed:rec.seed,view:true};readResult()}else{document.title=SP[h].title+' | '+(SITE.name||'달빛 타로');readStart(h)}}if(v==='cards')cardsRender();if(v==='card')cardRender(h.slice(2));if(v==='mine')mineRender();
   window.scrollTo(0,0)}
 Promise.all([fetch('site.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/cards.json').then(r=>r.json()),fetch('data/spreads.json').then(r=>r.json())]).then(([site,cards,spreads])=>{

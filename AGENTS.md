@@ -21,3 +21,8 @@
 - index.html의 QT 목록: 질문에 든 단어로 주제(재회, 이별, 고백, 연락, 마음, 일, 시험, 돈, 도전, 사람, 이동)를 알아채요. 위에 있는 주제가 먼저 맞아요. 주제마다 [이름, 단어 목록, 첫 문장, 좋음 문장들, 보통 문장들, 나쁨 문장들] 순서예요.
 - frame, kwLine, summary의 문장 후보 중 하나가 골라져요. 기록마다 seed가 저장돼서 다시 볼 때 같은 문장이 나와요.
 - 고정 기간: 오늘(자정), 이번 주(월요일), 이번 달(1일), 월별 운세(11월부터 다음 해 카드).
+
+## 검색 노출
+- cards/*.html, cards/index.html, sitemap.xml, robots.txt는 `node tools/build-pages.mjs`가 만들어요. 직접 고치지 말고, data/cards.json을 고친 뒤 이 명령을 다시 실행하세요.
+- site.json의 url은 사이트 주소예요. 도메인을 바꾸면 여기와 index.html의 canonical, og 태그를 함께 바꾸고 build-pages를 다시 실행하세요.
+- .nojekyll은 지우지 마세요. 지우면 첫 화면에 README가 떠요.
