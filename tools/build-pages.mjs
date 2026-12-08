@@ -12,7 +12,7 @@ const YN = { yes: '예', no: '아니오', maybe: '글쎄요' };
 const CSS = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#1a1220;color:#f1e8d8;font:16px/1.7 "Gowun Dodum",system-ui,sans-serif;word-break:keep-all}
 a{color:#d8b35c}.w{max-width:820px;margin:0 auto;padding:24px 18px 48px}h1,h2{font-family:"Gowun Batang",serif;line-height:1.25}h1{font-size:clamp(28px,5vw,40px);margin:14px 0 4px}
 .en{color:#b6a8ba;margin:0 0 14px}.kw span{display:inline-block;border:1px solid #3d2f48;border-radius:999px;padding:2px 10px;margin:2px;font-size:14px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.g div{background:#241a2c;border:1.5px solid #3d2f48;border-radius:16px;padding:14px 16px}
+.g{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.g div{background:#241a2c;border:1.5px solid #3d2f48;border-radius:16px;padding:14px 16px}
 .g h2{font-size:18px;color:#d8b35c;margin:0 0 6px}.g p{margin:4px 0}.g b{color:#e9a2ae;font-weight:400}
 .cta{display:inline-block;background:#d8b35c;color:#1a1220;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;margin:8px 8px 0 0}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}footer{color:#b6a8ba;font-size:14px;margin-top:30px;border-top:1px solid #3d2f48;padding-top:16px}
@@ -29,7 +29,7 @@ cards.forEach((c, i) => {
   const desc = `${c.name}(${c.en}) 카드 의미. 정방향: ${c.kw_up.join(', ')}. 역방향: ${c.kw_rev.join(', ')}. 연애, 재물, 직장, 학업 풀이와 조언.`;
   const box = (h, u, r) => `<div><h2>${h}</h2><p><b>정방향</b> ${esc(u)}</p><p><b>역방향</b> ${esc(r)}</p></div>`;
   const html = head(title, desc, url) + `<p><a href="../">← ${esc(NAME)}</a> · <a href="./">카드 사전</a></p>
-<h1>${esc(c.name)} 카드 의미</h1><p class="en">${esc(c.en)} · ${c.arcana === 'major' ? '메이저 아르카나 ' + c.no + '번' : esc(SN[c.suit])}</p>
+<img src="../img/cards/${c.id}.webp" alt="${esc(c.name)} 타로 카드 (${esc(c.en)})" width="160" height="268" style="float:right;margin:0 0 12px 16px;border-radius:10px;border:2px solid #d8b35c;max-width:38%;height:auto"><h1>${esc(c.name)} 카드 의미</h1><p class="en">${esc(c.en)} · ${c.arcana === 'major' ? '메이저 아르카나 ' + c.no + '번' : esc(SN[c.suit])}</p>
 <p class="kw"><b style="color:#d8b35c">정방향 키워드</b> ${c.kw_up.map(k => `<span>${esc(k)}</span>`).join('')}</p><p class="kw"><b style="color:#e9a2ae">역방향 키워드</b> ${c.kw_rev.map(k => `<span>${esc(k)}</span>`).join('')}</p>
 <div class="g">${box('전체 운', c.up, c.rev)}${box('연애운', c.love_up, c.love_rev)}${box('재물운', c.money_up, c.money_rev)}${box('직장·이직운', c.work_up, c.work_rev)}${box('학업·시험운', c.study_up, c.study_rev)}<div><h2>조언</h2><p>${esc(c.advice)}</p><p><b>예/아니오</b> ${YN[c.yn]}</p></div></div>
 <a class="cta" href="../#today">오늘의 카드 뽑기</a><a class="cta" href="../#c-${c.id}" style="background:#2e2238;color:#f1e8d8">카드 그림 보기</a>

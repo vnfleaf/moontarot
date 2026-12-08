@@ -26,3 +26,8 @@
 - cards/*.html, cards/index.html, sitemap.xml, robots.txt는 `node tools/build-pages.mjs`가 만들어요. 직접 고치지 말고, data/cards.json을 고친 뒤 이 명령을 다시 실행하세요.
 - site.json의 url은 사이트 주소예요. 도메인을 바꾸면 여기와 index.html의 canonical, og 태그를 함께 바꾸고 build-pages를 다시 실행하세요.
 - .nojekyll은 지우지 마세요. 지우면 첫 화면에 README가 떠요.
+
+## 카드 그림
+- img/cards/<카드 id>.webp: 파멜라 콜먼 스미스의 1909년 원판(퍼블릭 도메인, 위키미디어 공용 스캔)을 색 보정해 320px로 줄인 그림이에요.
+- 1971년 이후판이나 유니버설 웨이트처럼 다시 색칠한 판본 이미지는 저작권이 있으니 절대 넣지 마세요.
+- 'Rider-Waite'는 상표라 사이트 이름이나 홍보 문구에 쓰지 마세요. 하단의 원판 출처 문구는 지우지 마세요.
