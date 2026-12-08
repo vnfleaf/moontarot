@@ -5,7 +5,7 @@ const root = new URL('../', import.meta.url);
 const R = p => JSON.parse(fs.readFileSync(new URL(p, root)));
 const cards = R('data/cards.json'), site = R('site.json');
 const BASE = (site.url || 'https://vnfleaf.github.io/moontarot/').replace(/\/?$/, '/');
-const NAME = site.name || '월하 타로';
+const NAME = site.name || '리프타로';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const SN = { wands: '완드 · 불 · 열정과 행동', cups: '컵 · 물 · 감정과 관계', swords: '소드 · 바람 · 생각과 갈등', pentacles: '펜타클 · 땅 · 돈과 현실' };
 const YN = { yes: '예', no: '아니오', maybe: '글쎄요' };
