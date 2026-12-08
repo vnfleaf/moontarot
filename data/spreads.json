@@ -335,7 +335,7 @@
    "ask": "도전",
    "title": "성공운",
    "sub": "목표를 이루려면 무엇이 필요할까",
-   "topic": "general",
+   "topic": "work",
    "ph": "예: 올해 목표를 이룰 수 있을까?",
    "positions": [
     {
@@ -359,7 +359,7 @@
    "ask": "일",
    "title": "이직·취업운",
    "sub": "지금 움직여도 될까, 새 기회가 올까",
-   "topic": "general",
+   "topic": "work",
    "ph": "예: 올해 이직할 수 있을까?",
    "positions": [
     {
@@ -383,7 +383,7 @@
    "ask": "시험",
    "title": "학업·시험운",
    "sub": "공부의 흐름과 합격의 열쇠",
-   "topic": "general",
+   "topic": "study",
    "ph": "예: 이번 시험 붙을 수 있을까?",
    "positions": [
     {

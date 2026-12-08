@@ -4,7 +4,7 @@ const R = p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url)));
 const err = [];
 const cards = R('data/cards.json'), SPJ = R('data/spreads.json'), site = R('site.json');
 const spreads = SPJ.spreads || [], cats = new Set((SPJ.categories || []).map(c => c.id));
-const TXT = ['name','en','up','rev','love_up','love_rev','money_up','money_rev','advice'];
+const TXT = ['name','en','up','rev','love_up','love_rev','money_up','money_rev','work_up','work_rev','study_up','study_rev','advice'];
 const ids = new Set();
 if (cards.length !== 78) err.push(`카드가 78장이 아니에요: ${cards.length}`);
 cards.forEach((c, i) => {
@@ -24,12 +24,12 @@ spreads.forEach((s, i) => {
   if (sids.has(s.id)) err.push(`${w}: id 중복`); sids.add(s.id);
   if (!/^[a-z0-9]+$/.test(s.id) || ['home','cards','mine'].includes(s.id)) err.push(`${w}: id는 영어 소문자·숫자, 예약어 금지`);
   if (!cats.has(s.cat)) err.push(`${w}: cat이 categories에 없음`);
-  if (!['general','love','money','choice','yesno'].includes(s.topic)) err.push(`${w}: topic`);
+  if (!['general','love','money','work','study','choice','yesno'].includes(s.topic)) err.push(`${w}: topic`);
   if (s.lock && !['day','week','month','year'].includes(s.lock)) err.push(`${w}: lock은 day/week/month/year`);
   if (s.ask && !ASK.includes(s.ask)) err.push(`${w}: ask는 ${ASK.join(',')} 중 하나`);
   if (!s.title || !s.sub) err.push(`${w}: title/sub`);
   if (!Array.isArray(s.positions) || !s.positions.length || s.positions.length > 12) err.push(`${w}: positions 1~12개`);
-  (s.positions || []).forEach((p, j) => { if (!p.name || !p.hint) err.push(`${w}: positions[${j}] name/hint`); if (p.topic && !['general','love','money'].includes(p.topic)) err.push(`${w}: positions[${j}] topic`) });
+  (s.positions || []).forEach((p, j) => { if (!p.name || !p.hint) err.push(`${w}: positions[${j}] name/hint`); if (p.topic && !['general','love','money','work','study'].includes(p.topic)) err.push(`${w}: positions[${j}] topic`) });
 });
 if (!site.name) err.push('site.json: name 필요');
 console.log(err.length ? err.join('\n') : '문제없음');

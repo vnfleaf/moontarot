@@ -4,8 +4,8 @@
 
 ## 구조
 - index.html: 화면과 동작 전부 (카드 그림 SVG, 뽑기 연출, 카드 사전, 기록)
-- data/cards.json: 카드 78장 풀이. 필드: id, arcana, suit, no, name, en, kw_up, kw_rev, up, rev, love_up, love_rev, money_up, money_rev, advice, yn(yes/no/maybe)
-- data/spreads.json: {categories:[{id,title,sub}], spreads:[...]}. 스프레드 필드: id, cat, title, sub({M}=이번 달, {Y}=대상 연도), topic(general/love/money/choice/yesno), lock(day/week/month/year, 기간 동안 결과 고정), ask(질문이 없을 때 쓸 QT 주제), badge, ph(입력 예시), positions[{name, hint, topic(선택), adv(조언 덧붙임)}]
+- data/cards.json: 카드 78장 풀이. 필드: id, arcana, suit, no, name, en, kw_up, kw_rev, up, rev, love_up, love_rev, money_up, money_rev, work_up, work_rev, study_up, study_rev, advice, yn(yes/no/maybe)
+- data/spreads.json: {categories:[{id,title,sub}], spreads:[...]}. 스프레드 필드: id, cat, title, sub({M}=이번 달, {Y}=대상 연도), topic(general/love/money/work/study/choice/yesno), lock(day/week/month/year, 기간 동안 결과 고정), ask(질문이 없을 때 쓸 QT 주제), badge, ph(입력 예시), positions[{name, hint, topic(선택), adv(조언 덧붙임)}]
 - site.json: 사이트 이름, 자매 사이트 링크, 광고 코드(head, home, result, card). 비어 있으면 광고 칸은 숨겨져요.
 - tools/validate.mjs: 데이터 검사기
 

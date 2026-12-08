@@ -273,7 +273,7 @@ function jong(w){const c=String(w).trim().slice(-1),k=c.charCodeAt(0);if(k>=0xAC
 const J=(w,a,b)=>w+(jong(w)?a:b),E=w=>w+(jong(w)?'이에요':'예요'),RO_=w=>w+(jong(w)&&jong(w)!==8?'으로':'로');
 const YN={yes:'예',no:'아니오',maybe:'글쎄요'};
 function ynOf(c,rev){const y=c.yn;if(!rev)return y;return y==='yes'?'maybe':y==='maybe'?'no':'maybe'}
-function textFor(c,rev,s,pos){const t=pos.topic||s.topic;let x=t==='love'?(rev?c.love_rev:c.love_up):t==='money'?(rev?c.money_rev:c.money_up):(rev?c.rev:c.up);return pos.adv?x+' '+c.advice:x}
+function textFor(c,rev,s,pos){const t=pos.topic||s.topic;const F={love:'love',money:'money',work:'work',study:'study'}[t];let x=F&&c[F+'_up']?(rev?c[F+'_rev']:c[F+'_up']):(rev?c.rev:c.up);return pos.adv?x+' '+c.advice:x}
 function frame(c,rev,pos){const n=c.name+(rev?' 역방향':'');return one([`${pos.name} 자리에 ${J(n,'이','가')} 나왔어요.`,`${pos.name}에는 ${J(n,'이','가')} 놓였어요.`,`${J(pos.name,'을','를')} 비추는 카드는 ${E(n)}.`,`${pos.name}, 이 자리의 카드는 ${E(n)}.`])}
 function kwLine(k){return one([`핵심 키워드는 ‘${k[0]}’${jong(k[0])?'과':'와'} ‘${k[1]}’${jong(k[1])?'이에요':'예요'}.`,`이 카드는 ‘${k[0]}’의 기운을 품고 있어요.`,`‘${k[0]}’, 이 한 단어를 기억해 두세요.`,`지금 필요한 건 ‘${k[k.length-1]}’에 대한 생각이에요.`])}
 
@@ -387,7 +387,7 @@ function cardRender(id){const c=BY[id];if(!c){location.hash='cards';return}
   const i=CARDS.indexOf(c),prev=CARDS[(i+77)%78],next=CARDS[(i+1)%78];
   $('cdst').innerHTML=`<p><a href="#cards">← 카드 사전</a></p><div class="cd"><div>${face(c)}</div><div><h1>${esc(c.name)}</h1><p class="en">${esc(c.en)} · ${c.arcana==='major'?'메이저 아르카나':esc(SN[c.suit])}</p>
    <div class="kw"><span style="color:var(--gold);border-color:var(--gold)">정방향</span>${c.kw_up.map(k=>`<span>${esc(k)}</span>`).join('')}</div><div class="kw"><span style="color:var(--rose);border-color:var(--rose)">역방향</span>${c.kw_rev.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
-   <div class="mean"><div><h3>전체 운</h3><p><b>정</b> ${esc(c.up)}</p><p><b>역</b> ${esc(c.rev)}</p></div><div><h3>연애</h3><p><b>정</b> ${esc(c.love_up)}</p><p><b>역</b> ${esc(c.love_rev)}</p></div><div><h3>재물</h3><p><b>정</b> ${esc(c.money_up)}</p><p><b>역</b> ${esc(c.money_rev)}</p></div><div><h3>조언</h3><p>${esc(c.advice)}</p><p><b>예/아니오</b> ${YN[c.yn]}</p></div></div>
+   <div class="mean"><div><h3>전체 운</h3><p><b>정</b> ${esc(c.up)}</p><p><b>역</b> ${esc(c.rev)}</p></div><div><h3>연애</h3><p><b>정</b> ${esc(c.love_up)}</p><p><b>역</b> ${esc(c.love_rev)}</p></div><div><h3>재물</h3><p><b>정</b> ${esc(c.money_up)}</p><p><b>역</b> ${esc(c.money_rev)}</p></div><div><h3>일·직장</h3><p><b>정</b> ${esc(c.work_up)}</p><p><b>역</b> ${esc(c.work_rev)}</p></div><div><h3>학업·시험</h3><p><b>정</b> ${esc(c.study_up)}</p><p><b>역</b> ${esc(c.study_rev)}</p></div><div><h3>조언</h3><p>${esc(c.advice)}</p><p><b>예/아니오</b> ${YN[c.yn]}</p></div></div>
    <div class="ad" id="ad-card"></div>
    <div class="acts"><a href="#c-${prev.id}">← ${esc(prev.name)}</a><span style="flex:1"></span><a href="#c-${next.id}">${esc(next.name)} →</a></div></div></div>`;
   fillAd('ad-card','card');document.title=`${c.name} 카드 의미 | ${SITE.name||'달빛 타로'}`}
