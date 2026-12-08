@@ -407,7 +407,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';let 
   document.title=v==='home'?(SITE.name||'월하 타로')+' - 무료 타로 · 오늘의 타로 · 연애 타로 · 월별 운세':(SITE.name||'월하 타로');
   if(v==='home')homeRender();if(v==='read'){if(h.startsWith('r-')){const rec=hist.find(x=>String(x.seed)===h.slice(2));if(!rec||!SP[rec.sp]){location.hash='mine';return}R={s:SP[rec.sp],q:rec.q||'',picks:rec.picks,seed:rec.seed,view:true};readResult()}else{document.title=SP[h].title+' | '+(SITE.name||'월하 타로');readStart(h)}}if(v==='cards')cardsRender();if(v==='card')cardRender(h.slice(2));if(v==='mine')mineRender();
   window.scrollTo(0,0)}
-Promise.all([fetch('site.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/cards.json').then(r=>r.json()),fetch('data/spreads.json').then(r=>r.json())]).then(([site,cards,spreads])=>{
+Promise.all([fetch('site.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('data/cards.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/spreads.json',{cache:'no-cache'}).then(r=>r.json())]).then(([site,cards,spreads])=>{
   SITE=site||{};CARDS=cards;const now=new Date(),M=now.getMonth()+1,Y=targetYear(),T=v=>typeof v==='string'?v.replaceAll('{M}',M).replaceAll('{Y}',Y):Array.isArray(v)?v.map(T):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,T(x)])):v;
   CATS=spreads.categories||[];SPREADS=T(spreads.spreads||[]);for(const c of cards)BY[c.id]=c;for(const s of SPREADS)SP[s.id]=s;
   if(SITE.name)$('sname').textContent=SITE.name;
